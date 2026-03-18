@@ -1,0 +1,97 @@
+{% extends 'begin/base.html' %}
+{% load static %}
+
+{% block body %}
+<style>
+    .hero-container {
+        position: relative;
+        height: 60vh;
+        overflow: hidden;
+    }
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+    }
+    .card img {
+        height: 250px;
+        object-fit: cover;
+    }
+</style>
+
+<section class="hero-container d-flex align-items-center justify-content-center text-white">
+    <img src="{% static 'images/books.jpg' %}" class="position-absolute w-100 h-100" style="object-fit: cover; z-index: -2;">
+    <div class="hero-overlay" style="z-index: -1;"></div>
+
+    <div class="text-center">
+        <h1 class="display-3 fw-bold">Welcome to Bookland</h1>
+        <p class="lead">Recycle Books, Save Money, Share Knowledge.</p>
+        <div class="d-flex justify-content-center gap-3">
+           <a href="{% url 'main:buy' %}" class="btn btn-primary btn-lg">Browse Books</a>
+           <a href="{% url 'main:sell' %}" class="btn btn-outline-light btn-lg">Start Selling</a>
+        </div>
+    </div>
+</section>
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Featured Listings</h2>
+<div class="d-flex flex-wrap justify-content-center gap-4">
+
+    <div class="card" style="width: 18rem;">
+        <img src="{% static 'images/book6.jpeg' %}" class="card-img-top" alt="Book Cover">
+        <div class="card-body">
+            <h5 class="card-title">Academic Textbooks</h5>
+            <p class="card-text">Perfect condition engineering and medicine textbooks available now.</p>
+            <a href="#" class="btn btn-sm btn-primary">View Details</a>
+        </div>
+    </div>
+
+    <div class="card" style="width: 18rem;">
+        <img src="{% static 'images/book5.jpeg' %}" class="card-img-top" alt="Book Cover">
+        <div class="card-body">
+            <h5 class="card-title">Classic Novels</h5>
+            <p class="card-text">A collection of 19th-century literature looking for a new home.</p>
+            <a href="#" class="btn btn-sm btn-primary">View Details</a>
+        </div>
+    </div>
+
+    <div class="card" style="width: 18rem;">
+        <img src="{% static 'images/book4.jpeg' %}" class="card-img-top" alt="Book Cover">
+        <div class="card-body">
+            <h5 class="card-title">Self-Help Books</h5>
+            <p class="card-text">Boost your productivity with these top-rated motivational reads.</p>
+            <a href="#" class="btn btn-sm btn-primary">View Details</a>
+        </div>
+    </div>
+
+    <div class="card" style="width: 18rem;">
+        <img src="{% static 'images/book3.jpeg' %}" class="card-img-top" alt="Book Cover">
+        <div class="card-body">
+            <h5 class="card-title">Children's Stories</h5>
+            <p class="card-text">Affordable storybooks for kids of all ages. Gently used.</p>
+            <a href="#" class="btn btn-sm btn-primary">View Details</a>
+        </div>
+    </div>
+
+    <div class="card" style="width: 18rem;">
+        <img src="{% static 'images/book1.jpeg' %}" class="card-img-top" alt="Book Cover">
+        <div class="card-body">
+            <h5 class="card-title">Business & Finance</h5>
+            <p class="card-text">Learn how to manage your wealth with these expert guides.</p>
+            <a href="#" class="btn btn-sm btn-primary">View Details</a>
+        </div>
+    </div>
+
+    <div class="card" style="width: 18rem;">
+        <img src="{% static 'images/book2.jpeg' %}" class="card-img-top" alt="Book Cover">
+        <div class="card-body">
+            <h5 class="card-title">Fiction & Novels</h5>
+            <p class="card-text">Discover new worlds with our collection of mystery and sci-fi books.</p>
+            <a href="#" class="btn btn-sm btn-primary">View Details</a>
+        </div>
+    </div>
+
+    </div> </div> {% endblock %}

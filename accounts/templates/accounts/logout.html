@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>LogOut-Page</title>
+    {% extends 'begin/base.html' %}
+{% load static %}
+{% block body %}
+
+</head>
+<body>
+
+<div class="container mt-5 text-center">
+    <div class="formlog shadow-sm p-5 rounded bg-light mx-auto" style="max-width: 400px;">
+        <h2 class="mb-4">Logout</h2>
+        <p class="text-muted">Are you sure you want to log out of <strong>Bookland</strong>?</p>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-block w-100 py-2 mb-3">
+                Yes, Log me out
+            </button>
+
+            <a href="/" class="text-secondary d-block">Cancel and go back</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+</body>
+</html>
